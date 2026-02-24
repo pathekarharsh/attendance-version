@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+    <link rel="manifest" href="/manifest.json">
+    <title>Attendance Scanner (Mobile)</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Attendance Scanner</h1>
+        <div id="status" class="status">Initializing...</div>
+      </header>
+
+      <section id="scanner" class="scanner">
+        <div id="reader" class="reader"></div>
+        <p class="hint">Point camera at participant QR code</p>
+      </section>
+
+      <div id="result" class="result hidden">
+        <div id="resultIcon" class="icon"></div>
+        <div class="content">
+          <div id="resultTitle" class="title"></div>
+          <div id="resultMessage" class="message"></div>
+        </div>
+        <button id="okBtn" class="ok">OK</button>
+      </div>
+
+      <footer>
+        <button id="syncBtn" class="sync">Sync queued scans</button>
+        <div id="queueCount" class="queue">Queued: 0</div>
+      </footer>
+    </main>
+
+    <!-- html5-qrcode CDN -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
