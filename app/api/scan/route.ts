@@ -12,6 +12,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json()
+    console.log("/api/scan received body:", JSON.stringify(body).slice(0, 2000))
 
     // Forward to Google Apps Script via server-side fetch (no CORS issues)
     const response = await fetch(apiUrl, {
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest) {
     })
 
     const text = await response.text()
-
+    console.log("/api/scan proxied response status:", response.status)
     // Google Apps Script may return HTML on error
     try {
       const json = JSON.parse(text)
@@ -30,7 +31,8 @@ export async function POST(request: NextRequest) {
     } catch {
       // If response is not JSON, try to extract error message
       const match = text.match(/<div[^>]*>([^<]*)<\/div>\s*<\/body>/)
-      const errorMsg = match ? match[1] : "Unexpected response from Google Apps Script"
+      const errorMsg = match ? match[1] : `Unexpected response from Google Apps Script (status ${response.status})`
+      console.error("/api/scan unexpected proxied response:", response.status, text && text.slice ? text.slice(0, 2000) : text)
       return NextResponse.json(
         { status: "error", message: errorMsg },
         { status: 502 }
